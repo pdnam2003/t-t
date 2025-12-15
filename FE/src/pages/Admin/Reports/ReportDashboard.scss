@@ -1,0 +1,105 @@
+// src/components/dashboard/ReportDashboard.scss
+
+// Các biến cơ bản (bạn có thể đưa vào file _variables.scss riêng nếu muốn)
+$color-primary: #007bff; // Xanh dương
+$color-secondary: #28a745; // Xanh lá cây
+$color-text: #333;
+$color-background: #f8f9fa;
+$color-card-bg: #fff;
+$border-radius: 8px;
+$spacing-unit: 16px; 
+$shadow-light: 0 0 10px rgba(0, 0, 0, 0.05);
+
+.report-dashboard {
+    padding: $spacing-unit * 2;
+    background-color: $color-background;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-unit * 2;
+    padding: $spacing-unit 0;
+
+    h1 {
+        color: $color-primary;
+        font-size: 1.8rem;
+    }
+
+    .year-selector select {
+        padding: 8px 12px;
+        border-radius: $border-radius;
+        border: 1px solid #ccc;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+}
+
+.dashboard-grid {
+    display: grid;
+    // Bố cục mặc định 2 cột
+    grid-template-columns: 1fr 1fr; 
+    gap: $spacing-unit; 
+
+    @media (max-width: 992px) {
+        // Trên màn hình nhỏ hơn, tất cả thành 1 cột
+        grid-template-columns: 1fr; 
+    }
+}
+
+.chart-card {
+    background-color: $color-card-bg;
+    padding: $spacing-unit;
+    border-radius: $border-radius;
+    box-shadow: $shadow-light;
+
+    h3 {
+        font-size: 1.25rem;
+        color: $color-text;
+        border-bottom: 2px solid $color-primary;
+        padding-bottom: 10px;
+        margin-bottom: $spacing-unit;
+    }
+}
+
+.full-width {
+    grid-column: span 2; 
+    @media (max-width: 992px) {
+        grid-column: span 1;
+    }
+}
+.half-width {
+    grid-column: span 1;
+}
+
+
+// --- SCSS dành cho Biểu đồ Tròn (Tỷ lệ Hoàn thành) ---
+.completion-chart-container {
+    // Đảm bảo biểu đồ tròn không bị kéo dãn quá lớn
+    max-width: 500px; 
+    margin: 0 auto; 
+    text-align: center;
+
+    .controls {
+        margin-bottom: $spacing-unit;
+        label {
+            font-weight: bold;
+            margin-right: 10px;
+        }
+    }
+    .completion-info {
+        margin-top: $spacing-unit;
+        font-size: 1.1rem;
+        font-weight: bold;
+        color: $color-secondary;
+    }
+}
+
+// --- SCSS dành cho Biểu đồ Cột (Doanh thu & Bệnh nhân) ---
+.bar-chart-container {
+    width: 100%;
+    height: 400px; // Thiết lập chiều cao cố định cho biểu đồ cột
+}
